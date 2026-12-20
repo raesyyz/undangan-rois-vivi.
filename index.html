@@ -1,1 +1,263 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rois & Vivi — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wine: #791f35;
+  --dark: #45121f;
+  --cream: #fff8f2;
+  --gold: #c7a36b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: #44252b;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+.cover {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  color: white;
+  background:
+    linear-gradient(rgba(48,8,21,.68),rgba(48,8,21,.78)),
+    url('photo_6138477803771466521_y.jpg') center/cover;
+}
+.cover-inner { max-width: 550px; }
+.small { letter-spacing: 4px; font-size: 11px; }
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 12vw, 85px);
+  line-height: 1.2;
+  margin: 18px 0;
+}
+.cover p { font-size: 13px; line-height: 1.9; }
+.date {
+  color: #f1d6a7;
+  letter-spacing: 3px;
+  margin: 25px 0;
+}
+button, .map-btn {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  background: var(--wine);
+  color: white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+section { padding: 70px 20px; }
+h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--wine);
+  font-size: 29px;
+  font-weight: 500;
+}
+.subtitle {
+  color: #98777c;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.photo {
+  width: min(85%, 390px);
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 180px 180px 15px 15px;
+  border: 5px solid white;
+  box-shadow: 0 8px 25px #54202b22;
+}
+.names {
+  font-family: 'Great Vibes', cursive;
+  color: var(--wine);
+  font-size: 58px;
+  margin: 20px 0;
+}
+.quote {
+  max-width: 620px;
+  margin: auto;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  line-height: 2;
+  font-size: 16px;
+}
+.event {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 30px 22px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px #54202b12;
+  border-top: 3px solid var(--wine);
+}
+.event h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--wine);
+  font-size: 23px;
+}
+.event p { font-size: 13px; line-height: 2; }
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+.countdown div {
+  background: var(--wine);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  min-width: 65px;
+}
+.countdown strong { display: block; font-size: 22px; }
+.countdown span { font-size: 9px; }
+footer {
+  padding: 45px 20px;
+  background: var(--dark);
+  color: white;
+  font-size: 12px;
+  line-height: 2;
+}
+footer .script { font-size: 48px; }
+.hidden { display: none; }
+@media(max-width:480px) {
+  section { padding: 55px 17px; }
+  .countdown { gap: 7px; }
+  .countdown div { min-width: 58px; padding: 10px 5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cover" id="cover">
+  <div class="cover-inner">
+    <div class="small">THE WEDDING OF</div>
+    <div class="script">Rois & Vivi</div>
+    <p>Dengan memohon rahmat dan ridho Allah SWT,<br>
+    kami mengundang Bapak/Ibu/Saudara/i untuk hadir<br>
+    dalam hari bahagia pernikahan kami.</p>
+    <div class="date">27 — 28 DESEMBER 2026</div>
+    <p>Kepada Yth.</p>
+    <h3 id="guest">Tamu Undangan</h3>
+    <button onclick="openInvitation()">Buka Undangan</button>
+  </div>
+</div>
+
+<main id="invitation" class="hidden">
+  <section>
+    <div class="subtitle">BISMILLAHIRRAHMANIRRAHIM</div>
+    <h2>Assalamu'alaikum Warahmatullahi Wabarakatuh</h2>
+    <p class="quote">
+      Dengan memohon rahmat dan ridho Allah SWT,
+      kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+    </p>
+    <img class="photo" src="photo_6138477803771466521_y.jpg" alt="Foto Rois dan Vivi">
+    <div class="names">Rois & Vivi</div>
+    <p class="quote">
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami
+      apabila Bapak/Ibu/Saudara/i berkenan hadir untuk
+      memberikan doa restu.
+    </p>
+  </section>
+
+  <section style="background:#f5e9e5">
+    <div class="subtitle">SAVE THE DATE</div>
+    <h2>Menuju Hari Bahagia</h2>
+    <div class="countdown">
+      <div><strong id="days">0</strong><span>HARI</span></div>
+      <div><strong id="hours">0</strong><span>JAM</span></div>
+      <div><strong id="minutes">0</strong><span>MENIT</span></div>
+      <div><strong id="seconds">0</strong><span>DETIK</span></div>
+    </div>
+
+    <div class="event">
+      <h3>Akad Nikah</h3>
+      <p>
+        Minggu, 27 Desember 2026<br>
+        Pukul 07.00 WIB<br><br>
+        Masjid Baiturrohman<br>
+        Wonorejo, Talun, Blitar
+      </p>
+    </div>
+
+    <div class="event">
+      <h3>Resepsi</h3>
+      <p>
+        Senin, 28 Desember 2026<br><br>
+        Kediaman Mempelai Laki-laki<br>
+        Blitar
+      </p>
+      <a class="map-btn" target="_blank"
+      href="https://maps.app.goo.gl/c9VcPrWyndUG9oou7?g_st=acgmap">
+        Lihat Lokasi
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="subtitle">OUR PRAYER</div>
+    <h2>Doa & Restu</h2>
+    <p class="quote">
+      "Dan di antara tanda-tanda kekuasaan-Nya ialah
+      Dia menciptakan untukmu pasangan hidup dari jenismu
+      sendiri, supaya kamu merasa tenteram kepadanya,
+      dan dijadikan-Nya di antaramu rasa kasih dan sayang."
+    </p>
+    <p><i>QS. Ar-Rum: 21</i></p>
+  </section>
+
+  <footer>
+    <div>Merupakan kebahagiaan bagi kami atas kehadiran dan doa restu Anda.</div>
+    <div class="script">Rois & Vivi</div>
+    <div>27 — 28 Desember 2026</div>
+    <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+  </footer>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const guest = params.get('to');
+if (guest) {
+  document.getElementById('guest').textContent =
+    guest.replace(/-/g, ' ');
+}
+
+function openInvitation() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('invitation').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+const target = new Date('2026-12-27T07:00:00+07:00').getTime();
+
+function updateCountdown() {
+  let distance = target - Date.now();
+  if (distance < 0) distance = 0;
+  document.getElementById('days').textContent =
+    Math.floor(distance / 86400000);
+  document.getElementById('hours').textContent =
+    Math.floor((distance % 86400000) / 3600000);
+  document.getElementById('minutes').textContent =
+    Math.floor((distance % 3600000) / 60000);
+  document.getElementById('seconds').textContent =
+    Math.floor((distance % 60000) / 1000);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
+
