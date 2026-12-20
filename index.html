@@ -242,9 +242,28 @@ button { font-family: inherit; }
 }
 
 /* HERO SETELAH DIBUKA */
-background:
-  linear-gradient(rgba(43,9,19,.38), rgba(43,9,19,.55)),
-  url('./photo_6140729603585152655_y.jpg') center center / cover no-repeat;
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 25px;
+  text-align: center;
+  color: var(--cream);
+  background:
+    linear-gradient(rgba(43,9,19,.38), rgba(43,9,19,.55)),
+    url('./photo_6140729603585152655_y.jpg') center center / cover no-repeat;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
 
 .hero::before {
   content: "";
