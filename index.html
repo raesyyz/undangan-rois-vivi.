@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3d101c">
 <title>Rois & Vivi | Wedding Invitation</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,9 +20,13 @@
   --ink: #4b2630;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -31,18 +36,33 @@ body {
   overflow-x: hidden;
 }
 
-body.locked { overflow: hidden; }
+body.locked {
+  overflow: hidden;
+}
 
 h1, h2, h3 {
   font-family: 'Playfair Display', serif;
   font-weight: 500;
 }
 
-p { line-height: 1.9; }
+p {
+  line-height: 1.9;
+}
 
-button { font-family: inherit; }
+button {
+  font-family: inherit;
+}
 
-/* MOTIF SILUET BUNGA */
+/* =================================
+   ORNAMEN SILUET BUNGA
+================================= */
+
+#flower-symbol {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
 .floral {
   position: absolute;
   width: 260px;
@@ -79,14 +99,27 @@ button { font-family: inherit; }
   height: 390px;
   opacity: .22;
 }
+
+/* =================================
+   UMUM
+================================= */
+
 .section {
   position: relative;
   overflow: hidden;
   padding: 85px 22px;
   text-align: center;
   background:
-    radial-gradient(ellipse at 5% 20%, rgba(198,166,106,.09), transparent 40%),
-    radial-gradient(ellipse at 95% 80%, rgba(100,29,44,.06), transparent 42%),
+    radial-gradient(
+      ellipse at 5% 20%,
+      rgba(198,166,106,.09),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 95% 80%,
+      rgba(100,29,44,.06),
+      transparent 42%
+    ),
     var(--cream);
 }
 
@@ -122,7 +155,10 @@ button { font-family: inherit; }
   margin: 20px auto;
 }
 
-/* COVER */
+/* =================================
+   COVER / HALAMAN DEPAN
+================================= */
+
 #cover {
   position: fixed;
   inset: 0;
@@ -132,14 +168,24 @@ button { font-family: inherit; }
   justify-content: center;
   padding: 22px;
   background:
-    radial-gradient(ellipse at center, rgba(120,43,59,.65), transparent 70%),
-    linear-gradient(145deg, #3d101c, #681f30 55%, #35101b);
+    radial-gradient(
+      ellipse at center,
+      rgba(120,43,59,.65),
+      transparent 70%
+    ),
+    linear-gradient(
+      145deg,
+      #3d101c,
+      #681f30 55%,
+      #35101b
+    );
   transition: opacity 1s ease, visibility 1s ease;
 }
 
 #cover.hide {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .cover-frame {
@@ -167,21 +213,32 @@ button { font-family: inherit; }
   font-size: 32px;
 }
 
-.cover-frame::before { top: 14px; left: 18px; }
-.cover-frame::after { bottom: 14px; right: 18px; }
+.cover-frame::before {
+  top: 14px;
+  left: 18px;
+}
+
+.cover-frame::after {
+  bottom: 14px;
+  right: 18px;
+}
 
 .cover-flower {
   position: absolute;
-  width: 180px;
-  height: 230px;
-  opacity: .22;
+  width: 190px;
+  height: 250px;
+  opacity: .28;
   fill: none;
   stroke: var(--gold);
-  stroke-width: 1.3;
+  stroke-width: 1.4;
   pointer-events: none;
 }
 
-.cover-flower.one { top: -25px; left: -35px; }
+.cover-flower.one {
+  top: -25px;
+  left: -35px;
+}
+
 .cover-flower.two {
   bottom: -25px;
   right: -35px;
@@ -222,6 +279,7 @@ button { font-family: inherit; }
   font-size: 17px;
   color: white;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 .open-btn {
@@ -241,28 +299,41 @@ button { font-family: inherit; }
   color: var(--deep);
 }
 
-/* HERO SETELAH DIBUKA */
+/* =================================
+   HERO / BACKGROUND FOTO
+================================= */
+
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 80px 25px;
   text-align: center;
   color: var(--cream);
-  background:
-    linear-gradient(rgba(43,9,19,.38), rgba(43,9,19,.55)),
-    url('./photo_6140729603585152655_y.jpg') center center / cover no-repeat;
+  background: var(--deep);
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
+.hero-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  text-align: center;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(43,9,19,.48);
+  z-index: -1;
 }
 
 .hero::before {
@@ -271,15 +342,25 @@ button { font-family: inherit; }
   inset: 18px;
   border: 1px solid rgba(220,190,135,.65);
   pointer-events: none;
+  z-index: 2;
 }
 
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  width: 100%;
   max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
-.hero .eyebrow { color: #e4c78e; }
+.hero .eyebrow {
+  color: #e4c78e;
+}
 
 .hero h1 {
   font-family: 'Great Vibes', cursive;
@@ -287,14 +368,35 @@ button { font-family: inherit; }
   line-height: 1.15;
   margin: 25px 0;
   color: #f4dfb7;
+  text-align: center;
 }
 
-.hero p { font-size: 13px; }
+.hero p {
+  font-size: 13px;
+  color: #fff8ed;
+  text-align: center;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
-/* NAMA MEMPELAI */
+.hero-date {
+  color: #e4c78e;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+/* =================================
+   MEMPELAI
+================================= */
+
 .couple {
   background:
-    radial-gradient(ellipse at 50% 50%, rgba(198,166,106,.12), transparent 65%),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(198,166,106,.12),
+      transparent 65%
+    ),
     #f8f1e8;
 }
 
@@ -312,7 +414,10 @@ button { font-family: inherit; }
   font-size: 13px;
 }
 
-/* COUNTDOWN */
+/* =================================
+   COUNTDOWN
+================================= */
+
 .countdown {
   display: flex;
   justify-content: center;
@@ -341,14 +446,26 @@ button { font-family: inherit; }
   text-transform: uppercase;
 }
 
-/* ACARA */
+/* =================================
+   ACARA
+================================= */
+
 .events {
   background:
-    linear-gradient(rgba(248,241,232,.93), rgba(248,241,232,.96)),
-    radial-gradient(circle at center, #e9d8c1, transparent);
+    linear-gradient(
+      rgba(248,241,232,.93),
+      rgba(248,241,232,.96)
+    ),
+    radial-gradient(
+      circle at center,
+      #e9d8c1,
+      transparent
+    );
 }
 
 .event-card {
+  position: relative;
+  z-index: 2;
   max-width: 450px;
   margin: 22px auto;
   padding: 30px 20px;
@@ -391,10 +508,17 @@ button { font-family: inherit; }
   color: white;
 }
 
-/* PENUTUP */
+/* =================================
+   PENUTUP
+================================= */
+
 .closing {
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(198,166,106,.13), transparent 65%),
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(198,166,106,.13),
+      transparent 65%
+    ),
     #f4eadf;
 }
 
@@ -411,6 +535,10 @@ button { font-family: inherit; }
   margin-top: 30px;
 }
 
+/* =================================
+   FOOTER
+================================= */
+
 footer {
   padding: 25px 15px;
   text-align: center;
@@ -420,7 +548,10 @@ footer {
   letter-spacing: 2px;
 }
 
-/* NAVIGASI KECIL */
+/* =================================
+   NAVIGASI
+================================= */
+
 .bottom-nav {
   position: fixed;
   z-index: 10;
@@ -450,40 +581,79 @@ footer {
   padding: 7px 10px;
 }
 
+/* =================================
+   RESPONSIVE
+================================= */
+
 @media (max-width: 480px) {
-  .section { padding: 72px 18px; }
-  .floral { width: 145px; height: 205px; }
-  .cover-frame { min-height: 570px; }
+  .section {
+    padding: 72px 18px;
+  }
+
+  .floral {
+    width: 180px;
+    height: 230px;
+  }
+
+  .cover-frame {
+    min-height: 570px;
+  }
+
+  .hero {
+    padding: 70px 25px;
+  }
+
+  .bottom-nav {
+    width: max-content;
+    max-width: calc(100% - 20px);
+  }
+
+  .bottom-nav a {
+    font-size: 9px;
+    padding: 7px 8px;
+  }
 }
 </style>
 </head>
 
 <body class="locked">
 
-<!-- SIMBOL SILUET BUNGA -->
-<svg width="0" height="0" style="position:absolute">
-<symbol id="flower-branch" viewBox="0 0 200 260">
-  <path d="M25 245 C65 190 60 125 115 55 C135 30 150 20 165 12"/>
-  <path d="M68 174 C35 166 20 140 22 118 C48 120 68 139 68 174Z"/>
-  <path d="M82 145 C111 143 135 122 139 99 C111 98 91 116 82 145Z"/>
-  <path d="M109 85 C80 83 65 64 66 43 C91 44 107 60 109 85Z"/>
-  <path d="M128 55 C151 60 174 48 182 28 C159 20 139 32 128 55Z"/>
-  <path d="M47 218 C25 213 12 195 13 177 C34 180 48 194 47 218Z"/>
-  <path d="M150 28 C143 15 150 4 162 4 C174 4 180 15 174 26 C188 34 184 48 171 51 C165 66 148 62 145 49 C130 46 133 31 150 28Z"/>
-  <path d="M159 29 C166 33 166 41 159 45"/>
-  <path d="M145 38 C150 32 156 32 160 38"/>
-</symbol>
+<!-- SIMBOL BUNGA -->
+<svg id="flower-symbol" aria-hidden="true">
+  <symbol id="flower-branch" viewBox="0 0 200 260">
+    <path d="M25 245 C65 190 60 125 115 55 C135 30 150 20 165 12"/>
+    <path d="M68 174 C35 166 20 140 22 118 C48 120 68 139 68 174Z"/>
+    <path d="M82 145 C111 143 135 122 139 99 C111 98 91 116 82 145Z"/>
+    <path d="M109 85 C80 83 65 64 66 43 C91 44 107 60 109 85Z"/>
+    <path d="M128 55 C151 60 174 48 182 28 C159 20 139 32 128 55Z"/>
+    <path d="M47 218 C25 213 12 195 13 177 C34 180 48 194 47 218Z"/>
+    <path d="M150 28 C143 15 150 4 162 4 C174 4 180 15 174 26 C188 34 184 48 171 51 C165 66 148 62 145 49 C130 46 133 31 150 28Z"/>
+    <path d="M159 29 C166 33 166 41 159 45"/>
+    <path d="M145 38 C150 32 156 32 160 38"/>
+  </symbol>
 </svg>
 
 <!-- COVER -->
 <div id="cover">
   <div class="cover-frame">
-    <svg class="cover-flower one"><use href="#flower-branch"/></svg>
-    <svg class="cover-flower two"><use href="#flower-branch"/></svg>
+
+    <svg class="cover-flower one" viewBox="0 0 200 260">
+      <use href="#flower-branch"/>
+    </svg>
+
+    <svg class="cover-flower two" viewBox="0 0 200 260">
+      <use href="#flower-branch"/>
+    </svg>
 
     <div class="cover-small">The Wedding Of</div>
-    <div class="cover-names">Rois<br>&amp; Vivi</div>
-    <div class="cover-date">27 . 12 . 2026</div>
+
+    <div class="cover-names">
+      Rois<br>&amp; Vivi
+    </div>
+
+    <div class="cover-date">
+      27 . 12 . 2026
+    </div>
 
     <div class="guest-box">
       Kepada Yth.
@@ -493,99 +663,207 @@ footer {
     <button class="open-btn" onclick="openInvitation()">
       ✧ Buka Undangan ✧
     </button>
+
   </div>
 </div>
 
 <!-- HERO -->
 <section class="hero" id="home">
+
+  <img
+    class="hero-bg"
+    src="./photo_6140729603585152655_y.jpg"
+    alt="Background pernikahan Rois dan Vivi"
+  >
+
   <div class="hero-content">
-    <div class="eyebrow">Bismillahirrahmanirrahim</div>
+
+    <div class="eyebrow">
+      Bismillahirrahmanirrahim
+    </div>
+
     <h1>Rois &amp; Vivi</h1>
+
     <div class="gold-line"></div>
-    <p>Dengan memohon rahmat dan ridho Allah SWT,<br>
-    kami bermaksud menyelenggarakan pernikahan kami.</p>
-    <p style="color:#e4c78e;letter-spacing:3px;margin-top:30px">
+
+    <p>
+      Dengan memohon rahmat dan ridho Allah SWT,<br>
+      kami bermaksud menyelenggarakan pernikahan kami.
+    </p>
+
+    <p class="hero-date">
       27 DESEMBER 2026
     </p>
+
   </div>
 </section>
 
 <!-- MEMPELAI -->
 <section class="section couple" id="couple">
-  <svg class="floral left large"><use href="#flower-branch"/></svg>
-  <svg class="floral right gold"><use href="#flower-branch"/></svg>
 
-  <div class="eyebrow">The Bride &amp; The Groom</div>
+  <svg class="floral left large" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <svg class="floral right gold" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <div class="eyebrow">
+    The Bride &amp; The Groom
+  </div>
+
   <h2 class="section-title">Mempelai</h2>
+
   <div class="ornament">❦</div>
 
-  <div class="couple-names">Rois<br>&amp;<br>Vivi</div>
+  <div class="couple-names">
+    Rois<br>&amp;<br>Vivi
+  </div>
 
   <div class="gold-line"></div>
+
   <p class="couple-description">
     Dua hati yang dipertemukan dalam takdir,
     dengan niat menyempurnakan ibadah dan membangun
     kehidupan bersama dalam kasih sayang.
   </p>
+
 </section>
 
 <!-- COUNTDOWN -->
-<section class="section">
-  <svg class="floral right large"><use href="#flower-branch"/></svg>
+<section class="section" id="countdown">
+
+  <svg class="floral right large" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
   <div class="eyebrow">Save The Date</div>
-  <h2 class="section-title">Menuju Hari Bahagia</h2>
-  <p style="font-size:13px">27 Desember 2026 · 07.00 WIB</p>
+
+  <h2 class="section-title">
+    Menuju Hari Bahagia
+  </h2>
+
+  <p style="font-size:13px">
+    27 Desember 2026 · 07.00 WIB
+  </p>
 
   <div class="countdown">
-    <div class="time-box"><strong id="days">0</strong><span>Hari</span></div>
-    <div class="time-box"><strong id="hours">0</strong><span>Jam</span></div>
-    <div class="time-box"><strong id="minutes">0</strong><span>Menit</span></div>
-    <div class="time-box"><strong id="seconds">0</strong><span>Detik</span></div>
+
+    <div class="time-box">
+      <strong id="days">0</strong>
+      <span>Hari</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="hours">0</strong>
+      <span>Jam</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="minutes">0</strong>
+      <span>Menit</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="seconds">0</strong>
+      <span>Detik</span>
+    </div>
+
   </div>
 </section>
 
 <!-- ACARA -->
 <section class="section events" id="events">
-  <svg class="floral left"><use href="#flower-branch"/></svg>
-  <svg class="floral right gold"><use href="#flower-branch"/></svg>
 
-  <div class="eyebrow">Wedding Celebration</div>
-  <h2 class="section-title">Rangkaian Acara</h2>
+  <svg class="floral left" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <svg class="floral right gold" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <div class="eyebrow">
+    Wedding Celebration
+  </div>
+
+  <h2 class="section-title">
+    Rangkaian Acara
+  </h2>
+
   <div class="ornament">✧ ❦ ✧</div>
 
+  <!-- AKAD -->
   <div class="event-card">
+
     <div class="eyebrow">Akad Nikah</div>
+
     <h3>Akad Nikah</h3>
-    <div class="event-date">MINGGU, 27 DESEMBER 2026</div>
+
+    <div class="event-date">
+      MINGGU, 27 DESEMBER 2026
+    </div>
+
     <p>07.00 WIB</p>
+
     <div class="gold-line"></div>
+
     <p><strong>Masjid Baiturrohman</strong></p>
+
     <p>Wonorejo, Talun, Blitar</p>
-    <a class="map-btn"
-       href="https://maps.app.goo.gl/c9VcPrWyndUG9oou7?g_st=acgmap"
-       target="_blank" rel="noopener">
-       Lihat Lokasi
+
+    <a
+      class="map-btn"
+      href="https://maps.app.goo.gl/c9VcPrWyndUG9oou7?g_st=acgmap"
+      target="_blank"
+      rel="noopener"
+    >
+      Lihat Lokasi
     </a>
+
   </div>
 
+  <!-- RESEPSI -->
   <div class="event-card">
+
     <div class="eyebrow">Wedding Reception</div>
+
     <h3>Resepsi</h3>
-    <div class="event-date">SENIN, 28 DESEMBER 2026</div>
+
+    <div class="event-date">
+      SENIN, 28 DESEMBER 2026
+    </div>
+
     <p>20.00 WIB</p>
+
     <div class="gold-line"></div>
+
     <p><strong>Kediaman Mempelai Laki-laki</strong></p>
+
     <p>Blitar</p>
+
   </div>
+
 </section>
 
 <!-- PENUTUP -->
 <section class="section closing" id="closing">
-  <svg class="floral left large"><use href="#flower-branch"/></svg>
-  <svg class="floral right large gold"><use href="#flower-branch"/></svg>
+
+  <svg class="floral left large" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <svg class="floral right large gold" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
 
   <div class="eyebrow">Thank You</div>
-  <h2 class="section-title">Merupakan Suatu Kehormatan</h2>
+
+  <h2 class="section-title">
+    Merupakan Suatu Kehormatan
+  </h2>
+
   <div class="ornament">❦</div>
 
   <p class="closing-text">
@@ -597,27 +875,39 @@ footer {
     kami mengucapkan terima kasih.
   </p>
 
-  <div class="signature">Rois &amp; Vivi</div>
+  <div class="signature">
+    Rois &amp; Vivi
+  </div>
+
 </section>
 
+<!-- FOOTER -->
 <footer>
   WITH LOVE · ROIS &amp; VIVI · 2026
 </footer>
 
+<!-- NAVIGASI -->
 <nav class="bottom-nav" id="bottomNav">
+
   <a href="#home">Home</a>
   <a href="#couple">Mempelai</a>
+  <a href="#countdown">Tanggal</a>
   <a href="#events">Acara</a>
   <a href="#closing">Penutup</a>
+
 </nav>
 
 <script>
+/* BUKA UNDANGAN */
 function openInvitation() {
   document.getElementById('cover').classList.add('hide');
+
   document.body.classList.remove('locked');
+
   document.getElementById('bottomNav').classList.add('show');
 }
 
+/* NAMA TAMU OTOMATIS */
 const params = new URLSearchParams(window.location.search);
 const guest = params.get('to');
 
@@ -626,30 +916,38 @@ if (guest) {
     guest.replace(/-/g, ' ').replace(/\+/g, ' ');
 }
 
-const weddingDate = new Date('2026-12-27T07:00:00+07:00').getTime();
+/* COUNTDOWN */
+const weddingDate =
+  new Date('2026-12-27T07:00:00+07:00').getTime();
 
 function updateCountdown() {
+
   const now = Date.now();
   const distance = weddingDate - now;
 
+  const days = document.getElementById('days');
+  const hours = document.getElementById('hours');
+  const minutes = document.getElementById('minutes');
+  const seconds = document.getElementById('seconds');
+
   if (distance <= 0) {
-    document.getElementById('days').textContent = '0';
-    document.getElementById('hours').textContent = '0';
-    document.getElementById('minutes').textContent = '0';
-    document.getElementById('seconds').textContent = '0';
+    days.textContent = '0';
+    hours.textContent = '0';
+    minutes.textContent = '0';
+    seconds.textContent = '0';
     return;
   }
 
-  document.getElementById('days').textContent =
+  days.textContent =
     Math.floor(distance / (1000 * 60 * 60 * 24));
 
-  document.getElementById('hours').textContent =
+  hours.textContent =
     Math.floor((distance / (1000 * 60 * 60)) % 24);
 
-  document.getElementById('minutes').textContent =
+  minutes.textContent =
     Math.floor((distance / (1000 * 60)) % 60);
 
-  document.getElementById('seconds').textContent =
+  seconds.textContent =
     Math.floor((distance / 1000) % 60);
 }
 
@@ -659,6 +957,8 @@ setInterval(updateCountdown, 1000);
 
 </body>
 </html>
+
+
 
 
 
