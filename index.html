@@ -1,3 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3d101c">
+<title>Rois & Vivi | Wedding Invitation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --maroon: #641d2c;
+  --deep: #3d101c;
+  --gold: #c6a66a;
+  --cream: #f8f1e8;
+  --ink: #4b2630;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+p {
+  line-height: 1.9;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* =================================
+   ORNAMEN SILUET BUNGA
+================================= */
+
+#flower-symbol {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.floral {
+  position: absolute;
+  width: 260px;
+  height: 340px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: .28;
+  fill: rgba(100,29,44,.13);
+  stroke: #641d2c;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.floral.gold {
+  stroke: #b89555;
+  fill: rgba(198,166,106,.12);
+  opacity: .35;
+}
+
+.floral.left {
+  left: -35px;
+  top: 0;
+}
+
+.floral.right {
+  right: -35px;
+  bottom: 0;
+  transform: scaleX(-1);
+}
+
+.floral.large {
+  width: 300px;
+  height: 390px;
+  opacity: .22;
+}
+
+/* =================================
+   UMUM
+================================= */
+
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: 85px 22px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 5% 20%,
+      rgba(198,166,106,.09),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 95% 80%,
+      rgba(100,29,44,.06),
+      transparent 42%
+    ),
+    var(--cream);
+}
+
+.section > *:not(.floral) {
+  position: relative;
+  z-index: 2;
+}
+
+.section-title {
+  color: var(--maroon);
+  font-size: 30px;
+  margin: 10px 0 16px;
+}
+
+.eyebrow {
+  color: #a17b46;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 25px;
+  margin: 20px auto;
+  letter-spacing: 8px;
+}
+
+.gold-line {
+  width: 75px;
+  height: 1px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+/* =================================
+   COVER / HALAMAN DEPAN
+================================= */
+
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(120,43,59,.65),
+      transparent 90%
+    ),
+    linear-gradient(
+      145deg,
+      #3d101c,
+      #681f30 55%,
+      #35101b
+    );
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+#cover.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-frame {
+  position: relative;
+  width: min(100%, 440px);
+  min-height: 620px;
+  border: 1px solid rgba(198,166,106,.75);
+  outline: 1px solid rgba(198,166,106,.3);
+  outline-offset: 8px;
+  padding: 65px 25px 45px;
+  color: var(--cream);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.cover-frame::before,
+.cover-frame::after {
+  content: "✧";
+  position: absolute;
+  color: var(--gold);
+  font-size: 32px;
+}
+
+.cover-frame::before {
+  top: 14px;
+  left: 18px;
+}
+
+.cover-frame::after {
+  bottom: 14px;
+  right: 18px;
+}
+
+.cover-flower {
+  position: absolute;
+  width: 190px;
+  height: 250px;
+  opacity: .28;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+
+.cover-flower.one {
+  top: -25px;
+  left: -35px;
+}
+
+.cover-flower.two {
+  bottom: -25px;
+  right: -35px;
+  transform: rotate(180deg);
+}
+
+.cover-small {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.cover-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 13vw, 76px);
+  line-height: 1.15;
+  margin: 28px 0;
+  color: #f4dfb7;
+}
+
+.cover-date {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 3px;
+  font-size: 15px;
+  color: #ead8b6;
+}
+
+.guest-box {
+  margin: 35px 0 22px;
+  font-size: 12px;
+  color: #ead8b6;
+}
+
+#guestName {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  color: white;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.open-btn {
+  margin-top: 15px;
+  padding: 13px 28px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: transparent;
+  color: #f4dfb7;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  background: var(--gold);
+  color: var(--deep);
+}
+
+/* =================================
+   HERO / BACKGROUND FOTO
+================================= */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 25px;
+  text-align: center;
+  color: var(--cream);
+  background: var(--deep);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* FOTO */
 .hero-bg {
   position: absolute;
   inset: 28px;
@@ -8,6 +329,7 @@
   z-index: 1;
 }
 
+/* BINGKAI DI BELAKANG FOTO */
 .hero::before {
   content: "";
   position: absolute;
@@ -17,14 +339,17 @@
   z-index: 0;
 }
 
+/* OVERLAY FOTO */
 .hero::after {
   content: "";
   position: absolute;
   inset: 28px;
   background: rgba(61,16,28,.18);
+  pointer-events: none;
   z-index: 2;
 }
 
+/* TULISAN HERO */
 .hero-content {
   position: relative;
   z-index: 3;
@@ -38,3 +363,624 @@
   text-align: center;
   transform: translateY(85px);
 }
+
+.hero .eyebrow {
+  color: #e4c78e;
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(65px, 15vw, 100px);
+  line-height: 1.15;
+  margin: 25px 0;
+  color: #f4dfb7;
+  text-align: center;
+}
+
+.hero p {
+  font-size: 13px;
+  color: #fff8ed;
+  text-align: center;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-date {
+  color: #e4c78e;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+/* =================================
+   MEMPELAI
+================================= */
+
+.couple {
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(198,166,106,.12),
+      transparent 65%
+    ),
+    #f8f1e8;
+}
+
+.couple-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(50px, 12vw, 76px);
+  color: var(--maroon);
+  line-height: 1.25;
+  margin: 15px 0;
+}
+
+.couple-description {
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 13px;
+}
+
+/* =================================
+   COUNTDOWN
+================================= */
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.time-box {
+  width: 75px;
+  padding: 14px 5px;
+  border: 1px solid rgba(198,166,106,.65);
+  background: rgba(255,255,255,.45);
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: var(--maroon);
+}
+
+.time-box span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =================================
+   ACARA
+================================= */
+
+.events {
+  background:
+    linear-gradient(
+      rgba(248,241,232,.93),
+      rgba(248,241,232,.96)
+    ),
+    radial-gradient(
+      circle at center,
+      #e9d8c1,
+      transparent
+    );
+}
+
+.event-card {
+  position: relative;
+  z-index: 2;
+  max-width: 450px;
+  margin: 22px auto;
+  padding: 30px 20px;
+  border: 1px solid rgba(198,166,106,.7);
+  background: rgba(255,255,255,.43);
+  box-shadow: 0 10px 30px rgba(61,16,28,.05);
+}
+
+.event-card h3 {
+  color: var(--maroon);
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.event-date {
+  color: #a17b46;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.event-card p {
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.map-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 11px 23px;
+  border: 1px solid var(--maroon);
+  color: var(--maroon);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.map-btn:hover {
+  background: var(--maroon);
+  color: white;
+}
+
+/* =================================
+   PENUTUP
+================================= */
+
+.closing {
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(198,166,106,.13),
+      transparent 65%
+    ),
+    #f4eadf;
+}
+
+.closing-text {
+  max-width: 550px;
+  margin: 0 auto;
+  font-size: 13px;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 53px;
+  color: var(--maroon);
+  margin-top: 30px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+  padding: 25px 15px;
+  text-align: center;
+  color: #ead8b6;
+  background: var(--deep);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* =================================
+   NAVIGASI
+================================= */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 10;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid rgba(198,166,106,.6);
+  border-radius: 30px;
+  background: rgba(61,16,28,.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: .5s;
+}
+
+.bottom-nav.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bottom-nav a {
+  color: #f4dfb7;
+  text-decoration: none;
+  font-size: 10px;
+  padding: 7px 10px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+  .section {
+    padding: 72px 18px;
+  }
+
+  .floral {
+    width: 180px;
+    height: 230px;
+  }
+
+  .cover-frame {
+    min-height: 570px;
+  }
+
+  .hero {
+    padding: 70px 25px;
+  }
+
+  .hero-bg {
+    inset: 23px;
+    width: calc(100% - 46px);
+    height: calc(100% - 46px);
+  }
+
+  .hero::before {
+    inset: 15px;
+  }
+
+  .hero::after {
+    inset: 23px;
+  }
+
+  .hero-content {
+    transform: translateY(75px);
+  }
+
+  .bottom-nav {
+    width: max-content;
+    max-width: calc(100% - 20px);
+  }
+
+  .bottom-nav a {
+    font-size: 9px;
+    padding: 7px 8px;
+  }
+}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- SIMBOL BUNGA -->
+<svg id="flower-symbol" aria-hidden="true">
+  <symbol id="flower-branch" viewBox="0 0 200 260">
+    <path d="M25 245 C65 190 60 125 115 55 C135 30 150 20 165 12"/>
+    <path d="M68 174 C35 166 20 140 22 118 C48 120 68 139 68 174Z"/>
+    <path d="M82 145 C111 143 135 122 139 99 C111 98 91 116 82 145Z"/>
+    <path d="M109 85 C80 83 65 64 66 43 C91 44 107 60 109 85Z"/>
+    <path d="M128 55 C151 60 174 48 182 28 C159 20 139 32 128 55Z"/>
+    <path d="M47 218 C25 213 12 195 13 177 C34 180 48 194 47 218Z"/>
+    <path d="M150 28 C143 15 150 4 162 4 C174 4 180 15 174 26 C188 34 184 48 171 51 C165 66 148 62 145 49 C130 46 133 31 150 28Z"/>
+    <path d="M159 29 C166 33 166 41 159 45"/>
+    <path d="M145 38 C150 32 156 32 160 38"/>
+  </symbol>
+</svg>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="cover-frame">
+
+    <svg class="cover-flower one" viewBox="0 0 200 260">
+      <use href="#flower-branch"/>
+    </svg>
+
+    <svg class="cover-flower two" viewBox="0 0 200 260">
+      <use href="#flower-branch"/>
+    </svg>
+
+    <div class="cover-small">The Wedding Of</div>
+
+    <div class="cover-names">
+      Rois<br>&amp; Vivi
+    </div>
+
+    <div class="cover-date">
+      27 . 12 . 2026
+    </div>
+
+    <div class="guest-box">
+      Kepada Yth.
+      <span id="guestName">Tamu Undangan</span>
+    </div>
+
+    <button class="open-btn" onclick="openInvitation()">
+      ✧ Buka Undangan ✧
+    </button>
+
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <img
+    class="hero-bg"
+    src="./photo_6147634012621575349_y.jpg"
+    alt="Background pernikahan Rois dan Vivi"
+  >
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      Bismillahirrahmanirrahim
+    </div>
+
+    <h1>Rois &amp; Vivi</h1>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Dengan memohon rahmat dan ridho Allah SWT,<br>
+      kami bermaksud menyelenggarakan pernikahan kami.
+    </p>
+
+    <p class="hero-date">
+      27-28 DESEMBER 2026
+    </p>
+
+  </div>
+</section>
+
+<!-- MEMPELAI -->
+<section class="section couple" id="couple">
+
+  <svg class="floral left large" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <svg class="floral right gold" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <div class="eyebrow">
+    The Bride &amp; The Groom
+  </div>
+
+  <h2 class="section-title">Mempelai</h2>
+
+  <div class="ornament">❦</div>
+
+  <div class="couple-names">
+    Rois<br>&amp;<br>Vivi
+  </div>
+
+  <div class="gold-line"></div>
+
+  <p class="couple-description">
+    Dua hati yang dipertemukan dalam takdir,
+    dengan niat menyempurnakan ibadah dan membangun
+    kehidupan bersama dalam kasih sayang.
+  </p>
+
+</section>
+
+<!-- COUNTDOWN -->
+<section class="section" id="countdown">
+
+  <svg class="floral right large" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <div class="eyebrow">Save The Date</div>
+
+  <h2 class="section-title">
+    Menuju Hari Bahagia
+  </h2>
+
+  <p style="font-size:13px">
+    27 Desember 2026 · 07.00 WIB
+  </p>
+
+  <div class="countdown">
+
+    <div class="time-box">
+      <strong id="days">0</strong>
+      <span>Hari</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="hours">0</strong>
+      <span>Jam</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="minutes">0</strong>
+      <span>Menit</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="seconds">0</strong>
+      <span>Detik</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACARA -->
+<section class="section events" id="events">
+
+  <svg class="floral left" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <svg class="floral right gold" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <div class="eyebrow">
+    Wedding Celebration
+  </div>
+
+  <h2 class="section-title">
+    Rangkaian Acara
+  </h2>
+
+  <div class="ornament">✧ ❦ ✧</div>
+
+  <!-- AKAD -->
+  <div class="event-card">
+
+    <div class="eyebrow">Akad Nikah</div>
+
+    <h3>Akad Nikah</h3>
+
+    <div class="event-date">
+      MINGGU, 27 DESEMBER 2026
+    </div>
+
+    <p>07.00 WIB</p>
+
+    <div class="gold-line"></div>
+
+    <p><strong>Masjid Baiturrohman</strong></p>
+
+    <p>Wonorejo, Talun, Blitar</p>
+
+    <!-- LINK MAPS AKAD BARU MENUNGGU LINK DARI LU -->
+    <!-- Tombol akan diaktifkan setelah link akad baru dipasang -->
+
+  </div>
+
+  <!-- RESEPSI -->
+  <div class="event-card">
+
+    <div class="eyebrow">Wedding Reception</div>
+
+    <h3>Resepsi</h3>
+
+    <div class="event-date">
+      SENIN, 28 DESEMBER 2026
+    </div>
+
+    <p>20.00 WIB - Selesai</p>
+
+    <div class="gold-line"></div>
+
+    <p><strong>Kediaman Mempelai Laki-laki</strong></p>
+
+    <p>Maliran, Ponggok, Blitar</p>
+
+    <a
+      class="map-btn"
+      href="https://maps.app.goo.gl/c9VcPrWyndUG9oou7?g_st=acgmap"
+      target="_blank"
+      rel="noopener"
+    >
+      Lihat Lokasi
+    </a>
+
+  </div>
+
+</section>
+
+<!-- PENUTUP -->
+<section class="section closing" id="closing">
+
+  <svg class="floral left large" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <svg class="floral right large gold" viewBox="0 0 200 260">
+    <use href="#flower-branch"/>
+  </svg>
+
+  <div class="eyebrow">Thank You</div>
+
+  <h2 class="section-title">
+    Merupakan Suatu Kehormatan
+  </h2>
+
+  <div class="ornament">❦</div>
+
+  <p class="closing-text">
+    Merupakan suatu kehormatan dan kebahagiaan bagi kami
+    apabila Bapak/Ibu/Saudara/i berkenan hadir untuk
+    memberikan doa restu kepada kedua mempelai.
+    <br><br>
+    Atas kehadiran dan doa restunya,
+    kami mengucapkan terima kasih.
+  </p>
+
+  <div class="signature">
+    Rois &amp; Vivi
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  WITH LOVE · ROIS &amp; VIVI · 2026
+</footer>
+
+<!-- NAVIGASI -->
+<nav class="bottom-nav" id="bottomNav">
+
+  <a href="#home">Home</a>
+  <a href="#couple">Mempelai</a>
+  <a href="#countdown">Tanggal</a>
+  <a href="#events">Acara</a>
+  <a href="#closing">Penutup</a>
+
+</nav>
+
+<script>
+/* BUKA UNDANGAN */
+function openInvitation() {
+  document.getElementById('cover').classList.add('hide');
+
+  document.body.classList.remove('locked');
+
+  document.getElementById('bottomNav').classList.add('show');
+}
+
+/* NAMA TAMU OTOMATIS */
+const params = new URLSearchParams(window.location.search);
+const guest = params.get('to');
+
+if (guest) {
+  document.getElementById('guestName').textContent =
+    guest.replace(/-/g, ' ').replace(/\+/g, ' ');
+}
+
+/* COUNTDOWN */
+const weddingDate =
+  new Date('2026-12-27T07:00:00+07:00').getTime();
+
+function updateCountdown() {
+
+  const now = Date.now();
+  const distance = weddingDate - now;
+
+  const days = document.getElementById('days');
+  const hours = document.getElementById('hours');
+  const minutes = document.getElementById('minutes');
+  const seconds = document.getElementById('seconds');
+
+  if (distance <= 0) {
+    days.textContent = '0';
+    hours.textContent = '0';
+    minutes.textContent = '0';
+    seconds.textContent = '0';
+    return;
+  }
+
+  days.textContent =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  hours.textContent =
+    Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+  minutes.textContent =
+    Math.floor((distance / (1000 * 60)) % 60);
+
+  seconds.textContent =
+    Math.floor((distance / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
